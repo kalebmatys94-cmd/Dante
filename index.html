@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101014">
+<title>DANTE</title>
+<style>
+body {
+  margin: 0;
+  background: #101014;
+  color: white;
+  font-family: Arial, sans-serif;
+  text-align: center;
+}
+h1 {
+  letter-spacing: 8px;
+  color: #d4af77;
+}
+#dante {
+  width: 90%;
+  max-width: 350px;
+  height: 55vh;
+  object-fit: contain;
+  transition: transform 0.3s;
+}
+button {
+  background: #292932;
+  color: white;
+  border: 1px solid #d4af77;
+  border-radius: 15px;
+  padding: 15px;
+  margin: 5px;
+  font-size: 16px;
+}
+#message {
+  min-height: 45px;
+  padding: 10px;
+}
+.dance {
+  animation: dance 0.6s infinite alternate;
+}
+@keyframes dance {
+  from { transform: rotate(-7deg); }
+  to { transform: rotate(7deg); }
+}
+</style>
+</head>
+<body>
+
+<h1>DANTE</h1>
+<p>Twój nieznośny Kędzior</p>
+
+<img id="dante" src="dante.png" alt="Dante">
+
+<div id="message">No cześć, Rafcio!</div>
+
+<button onclick="say('No chodź tu, łobuzie!')">
+❤️ Przywitaj
+</button>
+
+<button onclick="say('Buziak dla Rafcia!')">
+😘 Buziak
+</button>
+
+<button onclick="dance()">
+🕺 Tańcz
+</button>
+
+<button onclick="say('Co tam kombinujesz, cwaniaku?')">
+😈 Zaczepka
+</button>
+
+<script>
+function say(message) {
+  document.getElementById('message').textContent = message;
+  if ('speechSynthesis' in window) {
+    speechSynthesis.cancel();
+    const voice = new SpeechSynthesisUtterance(message);
+    voice.lang = 'pl-PL';
+    voice.pitch = 0.8;
+    voice.rate = 0.9;
+    speechSynthesis.speak(voice);
+  }
+}
+function dance() {
+  document.getElementById('dante').classList.toggle('dance');
+  say('Patrz i podziwiaj!');
+}
+</script>
+
+</body>
+</html>
